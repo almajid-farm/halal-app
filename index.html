@@ -3,7 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-src https://script.google.com https://*.googleusercontent.com https://accounts.google.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
 <title>مزرعة الماجد</title>
+<meta name="description" content="نظام إدارة الحلال - متابعة الإبل والغنم والمواليد والأعلاف">
 <meta name="theme-color" content="#6E431C">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -12,24 +16,30 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<style>
-  html,body{margin:0;height:100%;background:#F7EFE3;overflow:hidden}
-  iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#F7EFE3}
-  #splash{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
-    background:linear-gradient(160deg,#B07A3E,#6E431C);color:#FFF6E4;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;transition:opacity .4s}
-  #splash img{width:120px;height:120px;border-radius:28px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
-  #splash b{font-size:20px}#splash small{opacity:.8}
-  #splash.hide{opacity:0;pointer-events:none}
-</style>
+<link rel="stylesheet" href="app.css">
 </head>
 <body>
-<div id="splash"><img src="icon-192.png" alt=""><b>مزرعة الماجد</b><small>جاري التحميل...</small></div>
-<iframe id="app" title="نظام إدارة الحلال" allow="camera; clipboard-write; fullscreen"
-  src="https://script.google.com/macros/s/AKfycbxHPKQXE7V7yc8IN422cO_Mxhgsmq1BzewBQBVZuPvO53CvosjAT19KavtoNNUpvoOE-w/exec"></iframe>
-<script>
-  document.getElementById('app').addEventListener('load', function () { setTimeout(function () { document.getElementById('splash').classList.add('hide'); }, 300); });
-  setTimeout(function () { document.getElementById('splash').classList.add('hide'); }, 12000);
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
-</script>
+<div id="splash" role="status" aria-live="polite">
+  <img src="icon-192.png" alt="">
+  <b>مزرعة الماجد</b>
+  <small id="splash-msg">جاري التحميل...</small>
+  <div class="spinner" aria-hidden="true"></div>
+</div>
+
+<div id="error" class="panel" hidden role="alert">
+  <img src="icon-192.png" alt="">
+  <b id="error-title">تعذّر تحميل النظام</b>
+  <p id="error-msg">تأكد من اتصالك بالإنترنت ثم حاول مرة أخرى.</p>
+  <button id="retry" type="button">إعادة المحاولة</button>
+</div>
+
+<div id="offline-bar" hidden role="status">لا يوجد اتصال بالإنترنت</div>
+
+<iframe id="app" title="نظام إدارة الحلال"
+  allow="camera; clipboard-write; fullscreen"
+  referrerpolicy="no-referrer"
+  data-src="https://script.google.com/macros/s/AKfycbxHPKQXE7V7yc8IN422cO_Mxhgsmq1BzewBQBVZuPvO53CvosjAT19KavtoNNUpvoOE-w/exec"></iframe>
+
+<script src="app.js"></script>
 </body>
 </html>
